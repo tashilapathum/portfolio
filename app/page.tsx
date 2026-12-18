@@ -48,9 +48,7 @@ function Leader() {
 
 export default function Home() {
 	return (
-		// Clip, not hidden: the tilted print and its tape overhang the
-		// column, and `hidden` would make this a scroll container.
-		<Main className="overflow-x-clip">
+		<Main>
 			{/*
 			 * `minmax(0, …)` on both columns, not bare `fr`. An `fr` track
 			 * floors at its content's min-content width, and a 74px
