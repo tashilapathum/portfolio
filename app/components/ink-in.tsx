@@ -31,10 +31,12 @@ export function InkIn({
 	delay?: number;
 }) {
 	const ref = useRef<HTMLSpanElement>(null);
+	const ink = useRef<HTMLSpanElement>(null);
 
 	useEffect(() => {
-		const el = ref.current;
-		if (!el) return;
+		const frame = ref.current;
+		const el = ink.current;
+		if (!frame || !el) return;
 
 		el.classList.add("ink-in");
 
@@ -49,21 +51,26 @@ export function InkIn({
 			return () => clearTimeout(timer);
 		}
 
+		// Observe the unclipped frame, never the clipped ink. The clip
+		// leaves the ink no visible area, so an observer on it never
+		// reported intersecting and the scroll-cued notes stayed blank.
 		const observer = new IntersectionObserver(
 			([entry]) => {
 				if (!entry.isIntersecting) return;
 				el.classList.add("is-written");
 				observer.disconnect();
 			},
-			{ threshold: 0.6 },
+			{ threshold: 0, rootMargin: "0px 0px -15% 0px" },
 		);
-		observer.observe(el);
+		observer.observe(frame);
 		return () => observer.disconnect();
 	}, [delay]);
 
 	return (
 		<span ref={ref} className={`inline-block ${className}`}>
-			{children}
+			<span ref={ink} className="inline-block">
+				{children}
+			</span>
 		</span>
 	);
 }
