@@ -134,6 +134,13 @@
 
 	html {
 		scroll-behavior: smooth;
+		/* The body's clip hides the tape and tilt overhang on screen, but
+		 * a phone still sized its layout viewport to the overhang (up to
+		 * 404px on a 390px screen), so pages loaded zoomed out and could
+		 * be dragged sideways. Clipping the root propagates to the
+		 * viewport itself. Never clip an inner column instead: clip on
+		 * <main> made Chromium stop painting the page on scroll. */
+		overflow-x: clip;
 	}
 
 	/*
