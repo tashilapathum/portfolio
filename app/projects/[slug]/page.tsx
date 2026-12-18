@@ -218,6 +218,8 @@ export default async function ProjectPage({ params }: Props) {
 							aspect="aspect-[9/19.5]"
 							sizes="260px"
 							tilt={1.2}
+							// With no hero above it, this is the largest paint.
+							priority={!heroSrc}
 						/>
 					)}
 					{next && (

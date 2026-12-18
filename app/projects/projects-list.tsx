@@ -34,10 +34,13 @@ function Act({
 	project,
 	flip,
 	delay,
+	priority = false,
 }: {
 	project: ProjectItem;
 	flip: boolean;
 	delay: string;
+	/** The first act's print is the page's largest paint. */
+	priority?: boolean;
 }) {
 	const shot = project.image ? (
 		<Photo
@@ -47,6 +50,7 @@ function Act({
 			fit={project.imageFit}
 			tilt={flip ? 1.1 : -1.3}
 			sizes="(min-width: 768px) 340px, 100vw"
+			priority={priority}
 		/>
 	) : null;
 
@@ -158,6 +162,7 @@ export function ProjectsList({
 						project={project}
 						flip={i % 2 === 1}
 						delay={stagger(i)}
+						priority={i === 0}
 					/>
 				))}
 
