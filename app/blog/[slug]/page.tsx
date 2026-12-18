@@ -27,13 +27,13 @@ export default async function PostPage({ params }: Props) {
 	}
 
 	return (
-		<Main width="narrow">
+		<Main width="medium">
 			<Header post={post} />
 
 			{/* Long-form copy is pinned flat. Curl is for things you could
 			    pick up, and nobody picks up the page they are reading. */}
 			<Paper curl={0}>
-				<article className="prose prose-paper max-w-none px-6 py-9 sm:px-10 sm:py-12">
+				<article className="prose prose-paper max-w-none px-6 py-9 sm:px-10 sm:py-12 lg:prose-lg lg:px-12">
 					<Mdx code={post.body.code} />
 				</article>
 			</Paper>
