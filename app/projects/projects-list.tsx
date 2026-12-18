@@ -1,6 +1,6 @@
 "use client";
 import Link from "next/link";
-import { useCallback, useEffect, useMemo, useRef, useState } from "react";
+import { useMemo, useState } from "react";
 import {
 	IndexCard,
 	Label,
@@ -23,8 +23,6 @@ export type ProjectItem = {
 	tagline: string | null;
 	featured: number | null;
 };
-
-const BACK_CATALOGUE_STEP = 9;
 
 /**
  * A featured project: a mounted print beside its write-up, alternating
@@ -120,9 +118,6 @@ export function ProjectsList({
 	categories: { label: string; count: number }[];
 }) {
 	const [tab, setTab] = useState<string>("All");
-	const [shown, setShown] = useState(BACK_CATALOGUE_STEP);
-	// Cards at or after this index were just revealed, so only they stagger.
-	const [revealedFrom, setRevealedFrom] = useState(0);
 
 	const filtered = useMemo(
 		() =>
@@ -132,37 +127,10 @@ export function ProjectsList({
 
 	const featured = filtered.filter((p) => p.featured != null);
 	const rest = filtered.filter((p) => p.featured == null);
-	const visibleRest = rest.slice(0, shown);
-	const remaining = rest.length - visibleRest.length;
-
-	const selectTab = (label: string) => {
-		setTab(label);
-		setShown(BACK_CATALOGUE_STEP);
-		setRevealedFrom(0);
-	};
-
-	const loadMore = useCallback(() => {
-		setRevealedFrom(shown);
-		setShown((s) => s + BACK_CATALOGUE_STEP);
-	}, [shown]);
-
-	// The catalogue loads itself as you reach the end of it. The sentinel
-	// only exists while cards are left, so the observer stops with the list.
-	const sentinel = useRef<HTMLDivElement>(null);
-
-	useEffect(() => {
-		const node = sentinel.current;
-		if (!node) return;
-
-		const observer = new IntersectionObserver(
-			([entry]) => {
-				if (entry.isIntersecting) loadMore();
-			},
-			{ rootMargin: "600px 0px" },
-		);
-		observer.observe(node);
-		return () => observer.disconnect();
-	}, [loadMore]);
+	// The whole drawer, always. It loaded nine at a time with no "showing
+	// N of M", so a visitor who stopped scrolling never knew what was
+	// left, and at this size paging hides work rather than saving any.
+	const selectTab = (label: string) => setTab(label);
 
 	/** Capped so a long list staggers pleasantly instead of crawling. */
 	const stagger = (i: number) => `${Math.min(i, 7) * 45}ms`;
@@ -193,7 +161,7 @@ export function ProjectsList({
 					/>
 				))}
 
-				{visibleRest.length > 0 && (
+				{rest.length > 0 && (
 					<>
 						{featured.length > 0 && (
 							<div className="mb-7 mt-6 flex items-baseline gap-4">
@@ -210,15 +178,11 @@ export function ProjectsList({
 						 * as a list with holes in it.
 						 */}
 						<div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
-							{visibleRest.map((project, i) => (
+							{rest.map((project, i) => (
 								<Link
 									key={project.slug}
 									href={`/projects/${project.slug}`}
-									style={{
-										animationDelay: stagger(
-											i >= revealedFrom ? i - revealedFrom : 0,
-										),
-									}}
+									style={{ animationDelay: stagger(i) }}
 									className="animate-rise-in"
 								>
 									<IndexCard
@@ -234,10 +198,6 @@ export function ProjectsList({
 							))}
 						</div>
 					</>
-				)}
-
-				{remaining > 0 && (
-					<div ref={sentinel} aria-hidden="true" className="h-px" />
 				)}
 
 				{filtered.length === 0 && (
