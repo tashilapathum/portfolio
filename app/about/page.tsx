@@ -71,7 +71,7 @@ function Rows({
 			<div className="py-[13px] pl-5 pr-5 sm:pl-[72px] sm:pr-8">
 				{items.map((item, i) => (
 					<div key={item.title} className={i === 0 ? "" : "mt-[28px]"}>
-						<div className="font-mono text-[10.5px] font-medium leading-[28px] text-vermillion">
+						<div className="font-mono text-[11.5px] font-medium leading-[28px] text-vermillion">
 							{item.period}
 						</div>
 						<div className="text-[14.5px] font-semibold leading-[28px] text-graphite">

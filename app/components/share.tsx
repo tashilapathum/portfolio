@@ -27,7 +27,7 @@ export default function ShareSheet({
 	const [copied, setCopied] = useState(false);
 
 	const item =
-		"block w-full px-4 py-2.5 text-left font-mono text-[11px] uppercase tracking-[.16em] text-graphite-soft transition-colors duration-200 hover:text-vermillion";
+		"block w-full px-4 py-2.5 text-left font-mono text-[12px] uppercase tracking-[.16em] text-graphite-soft transition-colors duration-200 hover:text-vermillion";
 
 	return (
 		<div

@@ -62,7 +62,7 @@ export const LanguageSwitcher: React.FC<Props> = ({
 				onClick={() => setOpen((v) => !v)}
 				aria-haspopup="listbox"
 				aria-expanded={open}
-				className="cardboard inline-flex items-center gap-2 rounded-[2px] bg-paper-2 px-3.5 py-2 font-mono text-[11px] uppercase tracking-[.14em] text-graphite [--kraft-edge:var(--graphite-faint)]"
+				className="cardboard inline-flex items-center gap-2 rounded-[2px] bg-paper-2 px-3.5 py-2 font-mono text-[12px] uppercase tracking-[.14em] text-graphite [--kraft-edge:var(--graphite-faint)]"
 			>
 				{nativeName(current)}
 			</button>

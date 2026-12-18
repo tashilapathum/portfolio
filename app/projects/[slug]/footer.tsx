@@ -21,7 +21,7 @@ export const Footer: React.FC<{ links: LegalLink[] }> = ({ links }) => {
 					<Link
 						key={link.href}
 						href={link.href}
-						className="font-mono text-[10.5px] uppercase tracking-[.16em] text-graphite-faint transition-colors duration-200 hover:text-vermillion"
+						className="font-mono text-[11.5px] uppercase tracking-[.16em] text-graphite-faint hit transition-colors duration-200 hover:text-vermillion"
 					>
 						{link.label}
 					</Link>

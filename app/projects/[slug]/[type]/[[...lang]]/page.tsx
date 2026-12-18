@@ -82,7 +82,7 @@ export default function LegalPage({ params }: { params: Params }) {
 		<Main width="narrow">
 			<Link
 				href={`/projects/${params.slug}`}
-				className="font-mono text-[10.5px] uppercase tracking-[.2em] text-graphite-faint transition-colors duration-200 hover:text-vermillion"
+				className="font-mono text-[11.5px] uppercase tracking-[.2em] text-graphite-faint hit transition-colors duration-200 hover:text-vermillion"
 			>
 				&larr;{" "}
 				{allProjects.find((p) => p.slug === params.slug)?.title ?? params.slug}

@@ -44,7 +44,7 @@ export default function ContactPage() {
 					<div className="mt-3 break-words font-title text-[26px] font-extrabold uppercase leading-none tracking-[-.02em] text-graphite sm:text-[34px]">
 						{SITE.email}
 					</div>
-					<div className="mt-4 font-mono text-[11px] uppercase tracking-[.16em] text-vermillion">
+					<div className="mt-4 font-mono text-[12px] uppercase tracking-[.16em] text-vermillion">
 						Write to me
 					</div>
 				</a>

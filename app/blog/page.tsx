@@ -31,7 +31,7 @@ export default function BlogPage() {
 					<Link href={`/blog/${latest.slug}`} className="block p-6 sm:p-8">
 						<div className="flex items-baseline justify-between gap-4">
 							<Label>Latest</Label>
-							<span className="font-mono text-[10.5px] tabular-nums tracking-[.16em] text-graphite-faint">
+							<span className="font-mono text-[11.5px] tabular-nums tracking-[.16em] text-graphite-faint">
 								{latest.readingTime} MIN
 							</span>
 						</div>
@@ -41,7 +41,7 @@ export default function BlogPage() {
 						<p className="mt-3.5 max-w-[56ch] text-[14px] leading-relaxed text-graphite-soft">
 							{latest.description}
 						</p>
-						<div className="mt-5 font-mono text-[11px] uppercase tracking-[.16em] text-vermillion">
+						<div className="mt-5 font-mono text-[12px] uppercase tracking-[.16em] text-vermillion">
 							Read the post
 						</div>
 					</Link>

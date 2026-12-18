@@ -42,10 +42,10 @@ export function Cta({
 				</div>
 			</div>
 
-			<div className="grid justify-items-start gap-3 font-mono text-[10.5px] uppercase tracking-[.16em] text-graphite-faint sm:justify-items-end">
+			<div className="grid justify-items-start gap-6 font-mono text-[11.5px] uppercase tracking-[.16em] text-graphite-faint sm:justify-items-end">
 				<a
 					href={`mailto:${SITE.email}`}
-					className="transition-colors duration-200 hover:text-vermillion"
+					className="hit transition-colors duration-200 hover:text-vermillion"
 				>
 					{SITE.email}
 				</a>
@@ -53,7 +53,7 @@ export function Cta({
 					href={SITE.links.linkedin}
 					target="_blank"
 					rel="noopener noreferrer"
-					className="transition-colors duration-200 hover:text-vermillion"
+					className="hit transition-colors duration-200 hover:text-vermillion"
 				>
 					LinkedIn
 				</a>
@@ -61,7 +61,7 @@ export function Cta({
 					href={SITE.links.github}
 					target="_blank"
 					rel="noopener noreferrer"
-					className="transition-colors duration-200 hover:text-vermillion"
+					className="hit transition-colors duration-200 hover:text-vermillion"
 				>
 					GitHub
 				</a>

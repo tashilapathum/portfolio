@@ -185,7 +185,7 @@ export function Tab({
 	onClick?: () => void;
 	className?: string;
 }) {
-	const cls = `cardboard flex-none rounded-t-[4px] rounded-b-none px-2.5 pb-2.5 pt-2 font-mono text-[11px] font-medium uppercase tracking-[.08em] transition-colors sm:px-4 sm:tracking-[.14em] duration-200 ${
+	const cls = `cardboard flex-none rounded-t-[4px] rounded-b-none px-2.5 pb-2.5 pt-2 font-mono text-[11px] font-medium uppercase tracking-[.08em] transition-colors sm:px-4 sm:text-[12px] sm:tracking-[.14em] duration-200 ${
 		active
 			? "folder-tab-on text-kraft-ink"
 			: "folder-tab-off bg-paper-2 text-graphite-faint hover:text-graphite [--kraft-edge:var(--graphite-faint)]"
@@ -391,7 +391,7 @@ export function Photo({
 					</div>
 					<div className="flex h-4 items-end overflow-hidden sm:h-[18px]">
 						{caption && (
-							<span className="truncate font-mono text-[9px] uppercase leading-none tracking-[.14em] text-graphite-faint sm:text-[10px]">
+							<span className="truncate font-mono text-[10px] uppercase leading-none tracking-[.14em] text-graphite-faint sm:text-[11px]">
 								{caption}
 							</span>
 						)}
@@ -449,7 +449,7 @@ export function IndexCard({
 					{title}
 				</h3>
 				{meta && (
-					<div className="mt-3.5 font-mono text-[10.5px] uppercase tracking-[.14em] text-graphite-faint">
+					<div className="mt-3.5 font-mono text-[11.5px] uppercase tracking-[.14em] text-graphite-faint">
 						{meta}
 					</div>
 				)}
@@ -690,7 +690,7 @@ export function Label({
 }) {
 	return (
 		<div
-			className={`font-mono text-[10.5px] font-medium uppercase leading-tight tracking-[.2em] text-graphite-faint ${className}`}
+			className={`font-mono text-[11.5px] font-medium uppercase leading-tight tracking-[.2em] text-graphite-faint ${className}`}
 		>
 			{children}
 		</div>

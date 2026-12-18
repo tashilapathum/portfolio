@@ -72,7 +72,7 @@ const buildComponents = ({
 	h4: ({ className, ...props }: Styled<React.HTMLAttributes<HTMLElement>>) => (
 		<h4
 			className={clsx(
-				"mt-8 font-mono text-[11px] uppercase tracking-[.2em] text-graphite-faint",
+				"mt-8 font-mono text-[12px] uppercase tracking-[.2em] text-graphite-faint",
 				className,
 			)}
 			{...props}
@@ -183,7 +183,7 @@ const buildComponents = ({
 	th: ({ className, ...props }: Styled<React.HTMLAttributes<HTMLElement>>) => (
 		<th
 			className={clsx(
-				"border border-rule/15 px-4 py-2 text-left font-mono text-[11px] uppercase tracking-[.14em] text-graphite-faint [&[align=center]]:text-center [&[align=right]]:text-right",
+				"border border-rule/15 px-4 py-2 text-left font-mono text-[12px] uppercase tracking-[.14em] text-graphite-faint [&[align=center]]:text-center [&[align=right]]:text-right",
 				className,
 			)}
 			{...props}

@@ -65,7 +65,7 @@ function Act({
 				{project.tagline ?? project.description}
 			</p>
 			{project.tech.length > 0 && (
-				<div className="mt-5 flex flex-wrap gap-x-5 gap-y-1.5 font-mono text-[10.5px] uppercase tracking-[.14em] text-graphite-faint">
+				<div className="mt-5 flex flex-wrap gap-x-5 gap-y-1.5 font-mono text-[11.5px] uppercase tracking-[.14em] text-graphite-faint">
 					{project.tech.map((t) => (
 						<span key={t}>{t}</span>
 					))}
@@ -73,7 +73,7 @@ function Act({
 			)}
 			<Link
 				href={`/projects/${project.slug}`}
-				className="mt-6 inline-block font-mono text-[11px] uppercase tracking-[.16em] text-vermillion"
+				className="mt-6 inline-block font-mono text-[12px] uppercase tracking-[.16em] text-vermillion"
 			>
 				Read the case study
 			</Link>

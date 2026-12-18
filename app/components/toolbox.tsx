@@ -160,7 +160,7 @@ export function Toolbox() {
 							i < groups.length - 1 ? "border-b border-rule/12" : ""
 						}`}
 					>
-						<div className="pt-[3px] font-mono text-[10.5px] font-medium uppercase leading-tight tracking-[.16em] text-vermillion">
+						<div className="pt-[3px] font-mono text-[11.5px] font-medium uppercase leading-tight tracking-[.16em] text-vermillion">
 							{group.label}
 						</div>
 						{/* A column grid, not a wrapped run. Entries line up down
@@ -175,7 +175,7 @@ export function Toolbox() {
 				))}
 			</div>
 
-			<div className="border-t border-rule/12 px-5 py-[11px] font-mono text-[10px] uppercase tracking-[.16em] text-graphite-faint sm:px-[22px]">
+			<div className="border-t border-rule/12 px-5 py-[11px] font-mono text-[11px] uppercase tracking-[.16em] text-graphite-faint sm:px-[22px]">
 				<span
 					aria-hidden="true"
 					className="mr-2 inline-block h-2 w-2 rounded-[1px] bg-vermillion align-[-1px]"

@@ -677,6 +677,21 @@
 			calc(var(--lx) * -2px) 8px 12px rgb(var(--shadow-rgb) / 0.26);
 	}
 
+	/* ---- Hit area -----------------------------------------------
+	 * The mono text links are set small on purpose, which left them
+	 * about 16px tall to a thumb. An invisible pseudo-element grows the
+	 * target toward 44px without moving a single line of the layout.
+	 * ------------------------------------------------------------ */
+	.hit {
+		position: relative;
+	}
+
+	.hit::after {
+		content: "";
+		position: absolute;
+		inset: -12px -8px;
+	}
+
 	/* ---- Title block --------------------------------------------
 	 * The ruled box a real drafting sheet carries in its corner.
 	 * The fields are separated by `gap-px` over a rule-coloured

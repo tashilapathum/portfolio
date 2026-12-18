@@ -25,7 +25,7 @@ function Field({
 }: { label: string; children: React.ReactNode }) {
 	return (
 		<div className="px-3.5 py-2.5">
-			<div className="font-mono text-[9px] uppercase tracking-[.2em] text-graphite-faint">
+			<div className="font-mono text-[10px] uppercase tracking-[.2em] text-graphite-faint">
 				{label}
 			</div>
 			<div className="mt-1 font-mono text-[12px] leading-tight text-graphite">
@@ -51,14 +51,14 @@ export function TitleBlock() {
 			    line. `ml-auto` on the locale is what pushes it to the right
 			    margin of a wide sheet, and on a phone that same rule strands
 			    it at the end of a half-empty second row. */}
-			<nav className="mt-4 flex flex-wrap items-center justify-center gap-x-5 gap-y-2 text-center font-mono text-[10.5px] uppercase tracking-[.16em] text-graphite-faint sm:justify-start sm:text-left">
+			<nav className="mt-4 flex flex-wrap items-center justify-center gap-x-5 gap-y-4 text-center font-mono text-[11.5px] uppercase tracking-[.16em] text-graphite-faint sm:justify-start sm:text-left">
 				{/* Reordered by `order`, not by source: on a phone the row
 				    breaks after Play Store and the address takes the second
 				    line on its own. Source order stays the one a wide sheet
 				    wants, address first, so only the wrapped layout moves. */}
 				<a
 					href={`mailto:${SITE.email}`}
-					className="order-1 transition-colors duration-200 hover:text-vermillion sm:order-none"
+					className="order-1 hit transition-colors duration-200 hover:text-vermillion sm:order-none"
 				>
 					{SITE.email}
 				</a>
@@ -66,7 +66,7 @@ export function TitleBlock() {
 					href={SITE.links.github}
 					target="_blank"
 					rel="noopener noreferrer"
-					className="transition-colors duration-200 hover:text-vermillion"
+					className="hit transition-colors duration-200 hover:text-vermillion"
 				>
 					GitHub
 				</a>
@@ -74,7 +74,7 @@ export function TitleBlock() {
 					href={SITE.links.linkedin}
 					target="_blank"
 					rel="noopener noreferrer"
-					className="transition-colors duration-200 hover:text-vermillion"
+					className="hit transition-colors duration-200 hover:text-vermillion"
 				>
 					LinkedIn
 				</a>
@@ -82,7 +82,7 @@ export function TitleBlock() {
 					href={SITE.links.playStore}
 					target="_blank"
 					rel="noopener noreferrer"
-					className="transition-colors duration-200 hover:text-vermillion"
+					className="hit transition-colors duration-200 hover:text-vermillion"
 				>
 					Play Store
 				</a>
