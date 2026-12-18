@@ -19,8 +19,8 @@ export const metadata: Metadata = {
 const TIMELINE = [
 	{
 		period: "2023 to now",
-		title: "PAYable (Pvt) Ltd",
-		body: "Senior Software Engineer since 2025, overseeing every mobile project shipped to 40k+ merchants and leading a team of five. Team Lead for Mobile 2024 to 25, owning Dynamic Currency Conversion for the POS apps. Joined 2023 as a Software Engineer on the Link Payment module, PAYable Tap for NFC, and Android apps for handheld POS devices with NFC and printing.",
+		title: "Payable (Pvt) Ltd",
+		body: "Senior Software Engineer since 2025, overseeing every mobile project shipped to 40k+ merchants and leading a team of five. Team Lead for Mobile 2024 to 25, owning Dynamic Currency Conversion for the POS apps. Joined 2023 as a Software Engineer on the Link Payment module, Payable Tap for NFC, and Android apps for handheld POS devices with NFC and printing.",
 	},
 	{
 		period: "2021 to 23",
