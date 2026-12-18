@@ -201,7 +201,7 @@ const buildComponents = ({
 	pre: ({ className, ...props }: Styled<React.HTMLAttributes<HTMLElement>>) => (
 		<pre
 			className={clsx(
-				"mb-4 mt-6 overflow-x-auto rounded-[3px] border border-rule/15 bg-desk-2 py-4",
+				"mb-4 mt-6 overflow-x-auto rounded-[3px] border border-rule/15 bg-paper-2 py-4",
 				className,
 			)}
 			{...props}
