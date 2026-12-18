@@ -22,7 +22,7 @@ export default function ErrorSheet({
 	}, [error]);
 
 	return (
-		<Main className="max-w-3xl">
+		<Main width="narrow">
 			<Paper curl={2} tilt={-0.6}>
 				<div className="p-8 sm:p-12">
 					<div className="font-mono text-[10.5px] uppercase tracking-[.2em] text-vermillion">

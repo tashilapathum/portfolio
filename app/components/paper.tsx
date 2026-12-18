@@ -510,16 +510,30 @@ export function Annotation({
  * One definition so the nav's folder edge, the page body and the title
  * block all line up on the same margins. Change it here or they drift.
  */
+const MAIN_WIDTH = {
+	wide: "max-w-6xl",
+	medium: "max-w-4xl",
+	narrow: "max-w-3xl",
+} as const;
+
 export function Main({
 	children,
+	width = "wide",
 	className = "",
 }: {
 	children: React.ReactNode;
+	/**
+	 * The column's measure. A prop, not a `max-w-*` passed in
+	 * `className`: Tailwind emits `max-w-6xl` after `max-w-3xl`, so an
+	 * appended width lost the cascade and every "narrow" page ran the
+	 * full 6xl, about 140 characters a line.
+	 */
+	width?: keyof typeof MAIN_WIDTH;
 	className?: string;
 }) {
 	return (
 		<main
-			className={`mx-auto w-full max-w-6xl px-5 py-12 sm:px-6 sm:py-16 lg:px-10 ${className}`}
+			className={`mx-auto w-full ${MAIN_WIDTH[width]} px-5 py-12 sm:px-6 sm:py-16 lg:px-10 ${className}`}
 		>
 			{children}
 		</main>

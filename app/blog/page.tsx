@@ -18,7 +18,7 @@ export default function BlogPage() {
 	const [latest, ...rest] = posts;
 
 	return (
-		<Main className="max-w-3xl">
+		<Main width="narrow">
 			<Title as="h1" className="text-[38px] sm:text-[52px]">
 				Blog
 			</Title>

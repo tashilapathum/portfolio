@@ -79,7 +79,7 @@ export default function LegalPage({ params }: { params: Params }) {
 	);
 
 	return (
-		<Main className="max-w-3xl">
+		<Main width="narrow">
 			<Link
 				href={`/projects/${params.slug}`}
 				className="font-mono text-[10.5px] uppercase tracking-[.2em] text-graphite-faint transition-colors duration-200 hover:text-vermillion"

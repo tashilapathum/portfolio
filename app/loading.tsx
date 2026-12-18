@@ -9,7 +9,7 @@ import { Main, Paper } from "./components/paper";
  */
 export default function Loading() {
 	return (
-		<Main className="max-w-3xl">
+		<Main width="narrow">
 			<div className="h-7 w-28 rounded-[2px] bg-rule/10" />
 			<div className="mt-6 h-11 w-3/4 rounded-[2px] bg-rule/10" />
 			<div className="mt-3.5 h-11 w-1/2 rounded-[2px] bg-rule/10" />

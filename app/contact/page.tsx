@@ -24,7 +24,7 @@ const CHANNELS = [
 
 export default function ContactPage() {
 	return (
-		<Main className="max-w-3xl">
+		<Main width="narrow">
 			<Title as="h1" className="text-[38px] sm:text-[52px]">
 				Say hello.
 			</Title>

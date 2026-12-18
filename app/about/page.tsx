@@ -89,7 +89,7 @@ function Rows({
 
 export default function AboutPage() {
 	return (
-		<Main className="max-w-4xl">
+		<Main width="medium">
 			<div className="flex flex-wrap items-start gap-7">
 				{/* A passport photo mounted to the front of the file. */}
 				<Paper curl={2} tilt={-2} className="flex-none">

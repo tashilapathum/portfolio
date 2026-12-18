@@ -9,7 +9,7 @@ import { Annotation, Button, Main, Paper, Title } from "./components/paper";
  */
 export default function NotFound() {
 	return (
-		<Main className="max-w-3xl">
+		<Main width="narrow">
 			<Paper curl={2} tilt={-0.8}>
 				<div className="flex min-h-[320px] flex-col justify-between p-8 sm:min-h-[400px] sm:p-12">
 					<div className="font-mono text-[10.5px] uppercase tracking-[.2em] text-graphite-faint">

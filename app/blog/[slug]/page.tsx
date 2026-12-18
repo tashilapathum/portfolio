@@ -27,7 +27,7 @@ export default async function PostPage({ params }: Props) {
 	}
 
 	return (
-		<Main className="max-w-3xl">
+		<Main width="narrow">
 			<Header post={post} />
 
 			{/* Long-form copy is pinned flat. Curl is for things you could
