@@ -58,7 +58,7 @@ export function TitleBlock() {
 				    wants, address first, so only the wrapped layout moves. */}
 				<a
 					href={`mailto:${SITE.email}`}
-					className="order-1 hit transition-colors duration-200 hover:text-vermillion sm:order-none"
+					className="order-1 hit normal-case tracking-[.04em] transition-colors duration-200 hover:text-vermillion sm:order-none"
 				>
 					{SITE.email}
 				</a>
