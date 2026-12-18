@@ -91,7 +91,7 @@ app/
 
 Server components are the default. The client boundary is deliberately small:
 `site-nav`, `projects-list`, `share`, `language-switcher`, `page-transition`,
-`ink-in`, `theme-toggle`, `light-source`, `analytics`, `error`, and the two
+`ink-in`, `tab-scroller`, `theme-toggle`, `light-source`, `analytics`, `error`, and the two
 `[slug]/header.tsx` files. `framer-motion` is reserved for orchestrated moments
 only (filter restagger, route transitions, the nav sheet), never for the material
 itself.

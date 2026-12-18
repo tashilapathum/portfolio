@@ -630,6 +630,23 @@
 		display: none;
 	}
 
+	/* More tabs past the edge: fade that side so a cut-off tab reads as
+	 * "keep going", not as a rendering fault. Set by `TabScroller`. */
+	.folder-tabs[data-more="right"] {
+		-webkit-mask-image: linear-gradient(to right, #000 calc(100% - 36px), transparent);
+		mask-image: linear-gradient(to right, #000 calc(100% - 36px), transparent);
+	}
+
+	.folder-tabs[data-more="left"] {
+		-webkit-mask-image: linear-gradient(to right, transparent, #000 36px);
+		mask-image: linear-gradient(to right, transparent, #000 36px);
+	}
+
+	.folder-tabs[data-more="both"] {
+		-webkit-mask-image: linear-gradient(to right, transparent, #000 36px, #000 calc(100% - 36px), transparent);
+		mask-image: linear-gradient(to right, transparent, #000 36px, #000 calc(100% - 36px), transparent);
+	}
+
 	.folder-tab-on {
 		position: relative;
 		z-index: 1;

@@ -2,6 +2,7 @@ import Image from "next/image";
 import Link from "next/link";
 import React from "react";
 import { InkIn } from "./ink-in";
+import { TabScroller } from "./tab-scroller";
 
 /* ------------------------------------------------------------------ *
  * The material primitives.
@@ -184,7 +185,7 @@ export function Tab({
 	onClick?: () => void;
 	className?: string;
 }) {
-	const cls = `cardboard rounded-t-[4px] rounded-b-none px-4 pb-2.5 pt-2 font-mono text-[11px] font-medium uppercase tracking-[.14em] transition-colors duration-200 ${
+	const cls = `cardboard flex-none rounded-t-[4px] rounded-b-none px-2.5 pb-2.5 pt-2 font-mono text-[11px] font-medium uppercase tracking-[.08em] transition-colors sm:px-4 sm:tracking-[.14em] duration-200 ${
 		active
 			? "folder-tab-on text-kraft-ink"
 			: "folder-tab-off bg-paper-2 text-graphite-faint hover:text-graphite [--kraft-edge:var(--graphite-faint)]"
@@ -230,7 +231,7 @@ export function TabStrip({
 }) {
 	return (
 		<div className={className}>
-			<div className="folder-tabs">{children}</div>
+			<TabScroller>{children}</TabScroller>
 			<div aria-hidden="true" className="folder-edge" />
 		</div>
 	);
