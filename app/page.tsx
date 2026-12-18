@@ -139,12 +139,14 @@ export default function Home() {
 			 */}
 			<DimensionString items={STATS} className="mt-16 sm:mt-20" />
 
-			<Cta />
-
 			<section className="pt-20">
 				<SectionHead title="Tech stack" className="mb-8" />
 				<Toolbox />
 			</section>
+
+			{/* Last, so the page ends on an invitation rather than on a
+			    parts list. */}
+			<Cta />
 		</Main>
 	);
 }

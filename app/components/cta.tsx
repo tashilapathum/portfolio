@@ -14,7 +14,7 @@ import { SITE, spell } from "./site";
  * next to it on the page, so the caller owns it.
  */
 export function Cta({
-	note = "Case studies for the apps, libraries and client work behind the stack below.",
+	note = "Case studies for the apps, libraries and client work behind the stack above.",
 }: { note?: string }) {
 	const count = allProjects.filter((p) => p.published).length;
 
@@ -40,31 +40,6 @@ export function Cta({
 						Résumé (PDF)
 					</Button>
 				</div>
-			</div>
-
-			<div className="grid justify-items-start gap-6 font-mono text-[11.5px] uppercase tracking-[.16em] text-graphite-faint sm:justify-items-end">
-				<a
-					href={`mailto:${SITE.email}`}
-					className="hit transition-colors duration-200 hover:text-vermillion"
-				>
-					{SITE.email}
-				</a>
-				<a
-					href={SITE.links.linkedin}
-					target="_blank"
-					rel="noopener noreferrer"
-					className="hit transition-colors duration-200 hover:text-vermillion"
-				>
-					LinkedIn
-				</a>
-				<a
-					href={SITE.links.github}
-					target="_blank"
-					rel="noopener noreferrer"
-					className="hit transition-colors duration-200 hover:text-vermillion"
-				>
-					GitHub
-				</a>
 			</div>
 		</section>
 	);
