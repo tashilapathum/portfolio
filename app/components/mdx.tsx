@@ -100,7 +100,7 @@ const buildComponents = ({
 		<Link
 			href={props.href ?? "#"}
 			className={clsx(
-				"font-medium text-vermillion underline decoration-vermillion/35 underline-offset-4 transition-colors duration-200 hover:decoration-vermillion",
+				"break-words font-medium text-vermillion underline decoration-vermillion/35 underline-offset-4 transition-colors duration-200 hover:decoration-vermillion",
 				className,
 			)}
 			{...props}
