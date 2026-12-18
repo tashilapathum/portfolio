@@ -21,11 +21,11 @@ import { SITE } from "./site";
  */
 
 const INK = "#1C1B18";
-const FAINT = "#6A645A";
+const FAINT = "#5E584F";
 const SOFT = "#545048";
 const PAPER = "#F5F1E8";
 const DESK = "#DFD6C5";
-const VERMILLION = "#BE3E2A";
+const VERMILLION = "#A63220";
 const RULE = "rgba(28,27,24,0.14)";
 
 export const OG_SIZE = { width: 1200, height: 630 };

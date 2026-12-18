@@ -68,8 +68,12 @@
 		--kraft-ink: 28 27 24;
 		--graphite: 28 27 24;
 		--graphite-soft: 84 80 72;
-		--graphite-faint: 106 100 90;
-		--vermillion: 190 62 42;
+		/* Faint ink and the red pen are measured against the DESK, not
+		 * the sheet: nav, footer, CTA links and margin notes sit straight
+		 * on it, and at 106 100 90 / 190 62 42 they fell to 4.1:1 and
+		 * 3.7:1 there while passing on paper. */
+		--graphite-faint: 94 88 79;
+		--vermillion: 166 50 32;
 		--rule: 28 27 24;
 		--shadow-rgb: 72 62 48;
 		--tape: 244 236 208;
