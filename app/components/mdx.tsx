@@ -155,7 +155,7 @@ const buildComponents = ({
 			// rome-ignore lint/a11y/useAltText: alt is forwarded from the MDX source
 			<img
 				className={clsx(
-					"h-auto max-w-full rounded-[2px] border-[6px] border-paper bg-desk-2 shadow-[0_10px_22px_-12px_rgb(var(--shadow-rgb)/.5)]",
+					"h-auto min-w-0 max-w-full rounded-[2px] border-[6px] border-paper bg-desk-2 shadow-[0_10px_22px_-12px_rgb(var(--shadow-rgb)/.5)]",
 					className,
 				)}
 				alt={alt}
