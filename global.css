@@ -237,6 +237,18 @@
 	}
 }
 
+/* ---- Keyboard focus ----------------------------------------------
+ * The red pen circles whatever has focus. Only for keyboard focus, so
+ * a click never leaves a ring behind.
+ * ------------------------------------------------------------------ */
+@layer base {
+	:focus-visible {
+		outline: 2px solid rgb(var(--vermillion));
+		outline-offset: 3px;
+		border-radius: 2px;
+	}
+}
+
 /* ==================================================================
  * MATERIALS
  * Every shadow below derives its direction from --lx / --ly, so the
@@ -464,6 +476,27 @@
 	.cardboard:active {
 		--thick: 1px;
 		transform: translateY(3px);
+	}
+
+	/* Focus lifts the board exactly as hover does, so the physics reads
+	 * from the keyboard too. */
+	.cardboard:focus-visible {
+		--thick: 5px;
+		transform: translateY(-1px);
+	}
+
+	/* The tab row scrolls, which clips anything drawn outside a tab:
+	 * ring the tab from inside its own face instead. */
+	.folder-tabs > :focus-visible {
+		outline-offset: -4px;
+	}
+
+	.folder-tab-on:focus-visible {
+		transform: none;
+	}
+
+	.folder-tab-off:focus-visible {
+		transform: translateY(2px);
 	}
 
 	/* ---- Tape and photo corners ---------------------------------- */
