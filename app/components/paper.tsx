@@ -585,7 +585,7 @@ export function DimensionString({
 						key={item.label}
 						className="flex min-w-0 flex-1 flex-col-reverse"
 					>
-						<dt className="mt-2.5 pr-5 font-mono text-[10px] uppercase leading-tight tracking-[.16em] text-graphite-faint">
+						<dt className="mt-2.5 pr-5 font-mono text-[11.5px] uppercase leading-tight tracking-[.12em] text-graphite-faint">
 							{item.label}
 						</dt>
 						<dd className="m-0">
