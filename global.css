@@ -68,8 +68,12 @@
 		--kraft-ink: 28 27 24;
 		--graphite: 28 27 24;
 		--graphite-soft: 84 80 72;
-		--graphite-faint: 106 100 90;
-		--vermillion: 190 62 42;
+		/* Faint ink and the red pen are measured against the DESK, not
+		 * the sheet: nav, footer, CTA links and margin notes sit straight
+		 * on it, and at 106 100 90 / 190 62 42 they fell to 4.1:1 and
+		 * 3.7:1 there while passing on paper. */
+		--graphite-faint: 94 88 79;
+		--vermillion: 166 50 32;
 		--rule: 28 27 24;
 		--shadow-rgb: 72 62 48;
 		--tape: 244 236 208;
@@ -130,6 +134,13 @@
 
 	html {
 		scroll-behavior: smooth;
+		/* The body's clip hides the tape and tilt overhang on screen, but
+		 * a phone still sized its layout viewport to the overhang (up to
+		 * 404px on a 390px screen), so pages loaded zoomed out and could
+		 * be dragged sideways. Clipping the root propagates to the
+		 * viewport itself. Never clip an inner column instead: clip on
+		 * <main> made Chromium stop painting the page on scroll. */
+		overflow-x: clip;
 	}
 
 	/*
@@ -230,6 +241,18 @@
 
 	::selection {
 		background-color: rgb(var(--vermillion) / 0.22);
+	}
+}
+
+/* ---- Keyboard focus ----------------------------------------------
+ * The red pen circles whatever has focus. Only for keyboard focus, so
+ * a click never leaves a ring behind.
+ * ------------------------------------------------------------------ */
+@layer base {
+	:focus-visible {
+		outline: 2px solid rgb(var(--vermillion));
+		outline-offset: 3px;
+		border-radius: 2px;
 	}
 }
 
@@ -462,6 +485,27 @@
 		transform: translateY(3px);
 	}
 
+	/* Focus lifts the board exactly as hover does, so the physics reads
+	 * from the keyboard too. */
+	.cardboard:focus-visible {
+		--thick: 5px;
+		transform: translateY(-1px);
+	}
+
+	/* The tab row scrolls, which clips anything drawn outside a tab:
+	 * ring the tab from inside its own face instead. */
+	.folder-tabs > :focus-visible {
+		outline-offset: -4px;
+	}
+
+	.folder-tab-on:focus-visible {
+		transform: none;
+	}
+
+	.folder-tab-off:focus-visible {
+		transform: translateY(2px);
+	}
+
 	/* ---- Tape and photo corners ---------------------------------- */
 	/* Tape sits OVER what it holds down. The sheet inside .paper is
 	 * z-index 1 and .paper itself does not create a stacking context,
@@ -626,6 +670,23 @@
 		display: none;
 	}
 
+	/* More tabs past the edge: fade that side so a cut-off tab reads as
+	 * "keep going", not as a rendering fault. Set by `TabScroller`. */
+	.folder-tabs[data-more="right"] {
+		-webkit-mask-image: linear-gradient(to right, #000 calc(100% - 36px), transparent);
+		mask-image: linear-gradient(to right, #000 calc(100% - 36px), transparent);
+	}
+
+	.folder-tabs[data-more="left"] {
+		-webkit-mask-image: linear-gradient(to right, transparent, #000 36px);
+		mask-image: linear-gradient(to right, transparent, #000 36px);
+	}
+
+	.folder-tabs[data-more="both"] {
+		-webkit-mask-image: linear-gradient(to right, transparent, #000 36px, #000 calc(100% - 36px), transparent);
+		mask-image: linear-gradient(to right, transparent, #000 36px, #000 calc(100% - 36px), transparent);
+	}
+
 	.folder-tab-on {
 		position: relative;
 		z-index: 1;
@@ -654,6 +715,21 @@
 		background-color: rgb(var(--kraft));
 		box-shadow: 0 3px 0 rgb(var(--kraft-edge)),
 			calc(var(--lx) * -2px) 8px 12px rgb(var(--shadow-rgb) / 0.26);
+	}
+
+	/* ---- Hit area -----------------------------------------------
+	 * The mono text links are set small on purpose, which left them
+	 * about 16px tall to a thumb. An invisible pseudo-element grows the
+	 * target toward 44px without moving a single line of the layout.
+	 * ------------------------------------------------------------ */
+	.hit {
+		position: relative;
+	}
+
+	.hit::after {
+		content: "";
+		position: absolute;
+		inset: -12px -8px;
 	}
 
 	/* ---- Title block --------------------------------------------

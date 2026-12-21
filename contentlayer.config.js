@@ -8,6 +8,16 @@ import rehypePrettyCode from "rehype-pretty-code";
 import rehypeSlug from "rehype-slug";
 import rehypeAutolinkHeadings from "rehype-autolink-headings";
 import { format } from "date-fns";
+import { readFileSync } from "node:fs";
+
+/**
+ * GitHub's Shiki themes, re-inked for the code well. Stock github-light
+ * was built for white and fell to 2.8:1 on manila; these keep every hue
+ * and only move the lightness of tokens under 4.6:1 against `--paper-2`
+ * in each stock. Regenerate them if that token changes.
+ */
+const codeTheme = (name) =>
+	JSON.parse(readFileSync(`./assets/code-themes/${name}.json`, "utf8"));
 
 /** @type {import('contentlayer/source-files').ComputedFields} */
 const computedFields = {
@@ -243,7 +253,10 @@ export default makeSource({
 					// and `mdx.css` picks the pair that matches the theme.
 					// A single dark theme left a black code island sitting on
 					// manila.
-					theme: { light: "github-light", dark: "github-dark" },
+					theme: {
+						light: codeTheme("code-manila"),
+						dark: codeTheme("code-blueprint"),
+					},
 					onVisitLine(node) {
 						// Prevent lines from collapsing in `display: grid` mode, and allow empty
 						// lines to be copy/pasted

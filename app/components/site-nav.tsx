@@ -75,7 +75,7 @@ export function SiteNav() {
 								href={SITE.resume}
 								target="_blank"
 								rel="noopener noreferrer"
-								className="hidden font-mono text-[10.5px] uppercase tracking-[.16em] text-graphite-faint transition-colors duration-200 hover:text-vermillion sm:block"
+								className="hidden font-mono text-[11.5px] uppercase tracking-[.16em] text-graphite-faint hit transition-colors duration-200 hover:text-vermillion sm:block"
 							>
 								Résumé
 							</a>

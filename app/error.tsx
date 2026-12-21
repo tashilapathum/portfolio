@@ -22,10 +22,10 @@ export default function ErrorSheet({
 	}, [error]);
 
 	return (
-		<Main className="max-w-3xl">
+		<Main width="narrow">
 			<Paper curl={2} tilt={-0.6}>
 				<div className="p-8 sm:p-12">
-					<div className="font-mono text-[10.5px] uppercase tracking-[.2em] text-vermillion">
+					<div className="font-mono text-[11.5px] uppercase tracking-[.2em] text-vermillion">
 						Spoiled sheet
 					</div>
 
@@ -52,7 +52,7 @@ export default function ErrorSheet({
 					</div>
 
 					{error.digest && (
-						<div className="mt-8 border-t border-rule/15 pt-5 font-mono text-[10.5px] uppercase tracking-[.16em] text-graphite-faint">
+						<div className="mt-8 border-t border-rule/15 pt-5 font-mono text-[11.5px] uppercase tracking-[.16em] text-graphite-faint">
 							Reference {error.digest}
 						</div>
 					)}

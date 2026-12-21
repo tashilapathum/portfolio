@@ -19,8 +19,8 @@ export const metadata: Metadata = {
 const TIMELINE = [
 	{
 		period: "2023 to now",
-		title: "PAYable (Pvt) Ltd",
-		body: "Senior Software Engineer since 2025, overseeing every mobile project shipped to 40k+ merchants and leading a team of five. Team Lead for Mobile 2024 to 25, owning Dynamic Currency Conversion for the POS apps. Joined 2023 as a Software Engineer on the Link Payment module, PAYable Tap for NFC, and Android apps for handheld POS devices with NFC and printing.",
+		title: "Payable (Pvt) Ltd",
+		body: "Senior Software Engineer since 2025, overseeing every mobile project shipped to 40k+ merchants and leading a team of five. Team Lead for Mobile 2024 to 25, owning Dynamic Currency Conversion for the POS apps. Joined 2023 as a Software Engineer on the Link Payment module, Payable Tap for NFC, and Android apps for handheld POS devices with NFC and printing.",
 	},
 	{
 		period: "2021 to 23",
@@ -71,7 +71,7 @@ function Rows({
 			<div className="py-[13px] pl-5 pr-5 sm:pl-[72px] sm:pr-8">
 				{items.map((item, i) => (
 					<div key={item.title} className={i === 0 ? "" : "mt-[28px]"}>
-						<div className="font-mono text-[10.5px] font-medium leading-[28px] text-vermillion">
+						<div className="font-mono text-[11.5px] font-medium leading-[28px] text-vermillion">
 							{item.period}
 						</div>
 						<div className="text-[14.5px] font-semibold leading-[28px] text-graphite">
@@ -89,7 +89,7 @@ function Rows({
 
 export default function AboutPage() {
 	return (
-		<Main className="max-w-4xl">
+		<Main width="medium">
 			<div className="flex flex-wrap items-start gap-7">
 				{/* A passport photo mounted to the front of the file. */}
 				<Paper curl={2} tilt={-2} className="flex-none">

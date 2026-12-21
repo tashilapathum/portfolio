@@ -79,10 +79,10 @@ export default function LegalPage({ params }: { params: Params }) {
 	);
 
 	return (
-		<Main className="max-w-3xl">
+		<Main width="medium">
 			<Link
 				href={`/projects/${params.slug}`}
-				className="font-mono text-[10.5px] uppercase tracking-[.2em] text-graphite-faint transition-colors duration-200 hover:text-vermillion"
+				className="font-mono text-[11.5px] uppercase tracking-[.2em] text-graphite-faint hit transition-colors duration-200 hover:text-vermillion"
 			>
 				&larr;{" "}
 				{allProjects.find((p) => p.slug === params.slug)?.title ?? params.slug}
@@ -111,7 +111,7 @@ export default function LegalPage({ params }: { params: Params }) {
 				{/* Pinned flat, per the curl table: legal text is not
 				    something anyone picks up. */}
 				<Paper curl={0} className="mt-9">
-					<article className="prose prose-paper max-w-none px-6 py-9 sm:px-10 sm:py-12">
+					<article className="prose prose-paper max-w-none px-6 py-9 sm:px-10 sm:py-12 lg:prose-lg lg:px-12">
 						<Mdx code={page.body.code} />
 					</article>
 				</Paper>

@@ -163,7 +163,7 @@ export default async function ProjectPage({ params }: Props) {
 											key={spec.label}
 											className="grid gap-x-5 gap-y-1 px-5 py-4 sm:grid-cols-[150px_1fr]"
 										>
-											<span className="font-mono text-[10.5px] uppercase leading-snug tracking-[.14em] text-graphite-faint">
+											<span className="font-mono text-[11.5px] uppercase leading-snug tracking-[.14em] text-graphite-faint">
 												{spec.label}
 											</span>
 											<span className="text-[14.5px] leading-normal text-graphite">
@@ -218,6 +218,8 @@ export default async function ProjectPage({ params }: Props) {
 							aspect="aspect-[9/19.5]"
 							sizes="260px"
 							tilt={1.2}
+							// With no hero above it, this is the largest paint.
+							priority={!heroSrc}
 						/>
 					)}
 					{next && (
@@ -228,7 +230,7 @@ export default async function ProjectPage({ params }: Props) {
 									<div className="mt-2.5 font-title text-[17px] font-bold uppercase leading-snug tracking-[-.01em] text-graphite">
 										{next.title}
 									</div>
-									<div className="mt-3 font-mono text-[10.5px] uppercase tracking-[.16em] text-vermillion">
+									<div className="mt-3 font-mono text-[11.5px] uppercase tracking-[.16em] text-vermillion">
 										Open the file
 									</div>
 								</div>

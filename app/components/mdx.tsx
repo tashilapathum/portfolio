@@ -72,7 +72,7 @@ const buildComponents = ({
 	h4: ({ className, ...props }: Styled<React.HTMLAttributes<HTMLElement>>) => (
 		<h4
 			className={clsx(
-				"mt-8 font-mono text-[11px] uppercase tracking-[.2em] text-graphite-faint",
+				"mt-8 font-mono text-[12px] uppercase tracking-[.2em] text-graphite-faint",
 				className,
 			)}
 			{...props}
@@ -100,7 +100,7 @@ const buildComponents = ({
 		<Link
 			href={props.href ?? "#"}
 			className={clsx(
-				"font-medium text-vermillion underline decoration-vermillion/35 underline-offset-4 transition-colors duration-200 hover:decoration-vermillion",
+				"break-words font-medium text-vermillion underline decoration-vermillion/35 underline-offset-4 transition-colors duration-200 hover:decoration-vermillion",
 				className,
 			)}
 			{...props}
@@ -155,7 +155,7 @@ const buildComponents = ({
 			// rome-ignore lint/a11y/useAltText: alt is forwarded from the MDX source
 			<img
 				className={clsx(
-					"rounded-[2px] border-[6px] border-paper bg-desk-2 shadow-[0_10px_22px_-12px_rgb(var(--shadow-rgb)/.5)]",
+					"h-auto min-w-0 max-w-full rounded-[2px] border-[6px] border-paper bg-desk-2 shadow-[0_10px_22px_-12px_rgb(var(--shadow-rgb)/.5)]",
 					className,
 				)}
 				alt={alt}
@@ -183,7 +183,7 @@ const buildComponents = ({
 	th: ({ className, ...props }: Styled<React.HTMLAttributes<HTMLElement>>) => (
 		<th
 			className={clsx(
-				"border border-rule/15 px-4 py-2 text-left font-mono text-[11px] uppercase tracking-[.14em] text-graphite-faint [&[align=center]]:text-center [&[align=right]]:text-right",
+				"border border-rule/15 px-4 py-2 text-left font-mono text-[12px] uppercase tracking-[.14em] text-graphite-faint [&[align=center]]:text-center [&[align=right]]:text-right",
 				className,
 			)}
 			{...props}
@@ -201,7 +201,7 @@ const buildComponents = ({
 	pre: ({ className, ...props }: Styled<React.HTMLAttributes<HTMLElement>>) => (
 		<pre
 			className={clsx(
-				"mb-4 mt-6 overflow-x-auto rounded-[3px] border border-rule/15 bg-desk-2 py-4",
+				"mb-4 mt-6 overflow-x-auto rounded-[3px] border border-rule/15 bg-paper-2 py-4",
 				className,
 			)}
 			{...props}

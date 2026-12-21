@@ -1,6 +1,6 @@
 "use client";
 import Link from "next/link";
-import { useCallback, useEffect, useMemo, useRef, useState } from "react";
+import { useMemo, useState } from "react";
 import {
 	IndexCard,
 	Label,
@@ -24,8 +24,6 @@ export type ProjectItem = {
 	featured: number | null;
 };
 
-const BACK_CATALOGUE_STEP = 9;
-
 /**
  * A featured project: a mounted print beside its write-up, alternating
  * sides. Four of these is the whole budget, which is also the limit of
@@ -36,10 +34,13 @@ function Act({
 	project,
 	flip,
 	delay,
+	priority = false,
 }: {
 	project: ProjectItem;
 	flip: boolean;
 	delay: string;
+	/** The first act's print is the page's largest paint. */
+	priority?: boolean;
 }) {
 	const shot = project.image ? (
 		<Photo
@@ -49,6 +50,7 @@ function Act({
 			fit={project.imageFit}
 			tilt={flip ? 1.1 : -1.3}
 			sizes="(min-width: 768px) 340px, 100vw"
+			priority={priority}
 		/>
 	) : null;
 
@@ -65,7 +67,7 @@ function Act({
 				{project.tagline ?? project.description}
 			</p>
 			{project.tech.length > 0 && (
-				<div className="mt-5 flex flex-wrap gap-x-5 gap-y-1.5 font-mono text-[10.5px] uppercase tracking-[.14em] text-graphite-faint">
+				<div className="mt-5 flex flex-wrap gap-x-5 gap-y-1.5 font-mono text-[11.5px] uppercase tracking-[.14em] text-graphite-faint">
 					{project.tech.map((t) => (
 						<span key={t}>{t}</span>
 					))}
@@ -73,7 +75,7 @@ function Act({
 			)}
 			<Link
 				href={`/projects/${project.slug}`}
-				className="mt-6 inline-block font-mono text-[11px] uppercase tracking-[.16em] text-vermillion"
+				className="mt-6 inline-block font-mono text-[12px] uppercase tracking-[.16em] text-vermillion"
 			>
 				Read the case study
 			</Link>
@@ -120,9 +122,6 @@ export function ProjectsList({
 	categories: { label: string; count: number }[];
 }) {
 	const [tab, setTab] = useState<string>("All");
-	const [shown, setShown] = useState(BACK_CATALOGUE_STEP);
-	// Cards at or after this index were just revealed, so only they stagger.
-	const [revealedFrom, setRevealedFrom] = useState(0);
 
 	const filtered = useMemo(
 		() =>
@@ -132,37 +131,10 @@ export function ProjectsList({
 
 	const featured = filtered.filter((p) => p.featured != null);
 	const rest = filtered.filter((p) => p.featured == null);
-	const visibleRest = rest.slice(0, shown);
-	const remaining = rest.length - visibleRest.length;
-
-	const selectTab = (label: string) => {
-		setTab(label);
-		setShown(BACK_CATALOGUE_STEP);
-		setRevealedFrom(0);
-	};
-
-	const loadMore = useCallback(() => {
-		setRevealedFrom(shown);
-		setShown((s) => s + BACK_CATALOGUE_STEP);
-	}, [shown]);
-
-	// The catalogue loads itself as you reach the end of it. The sentinel
-	// only exists while cards are left, so the observer stops with the list.
-	const sentinel = useRef<HTMLDivElement>(null);
-
-	useEffect(() => {
-		const node = sentinel.current;
-		if (!node) return;
-
-		const observer = new IntersectionObserver(
-			([entry]) => {
-				if (entry.isIntersecting) loadMore();
-			},
-			{ rootMargin: "600px 0px" },
-		);
-		observer.observe(node);
-		return () => observer.disconnect();
-	}, [loadMore]);
+	// The whole drawer, always. It loaded nine at a time with no "showing
+	// N of M", so a visitor who stopped scrolling never knew what was
+	// left, and at this size paging hides work rather than saving any.
+	const selectTab = (label: string) => setTab(label);
 
 	/** Capped so a long list staggers pleasantly instead of crawling. */
 	const stagger = (i: number) => `${Math.min(i, 7) * 45}ms`;
@@ -190,10 +162,11 @@ export function ProjectsList({
 						project={project}
 						flip={i % 2 === 1}
 						delay={stagger(i)}
+						priority={i === 0}
 					/>
 				))}
 
-				{visibleRest.length > 0 && (
+				{rest.length > 0 && (
 					<>
 						{featured.length > 0 && (
 							<div className="mb-7 mt-6 flex items-baseline gap-4">
@@ -210,15 +183,11 @@ export function ProjectsList({
 						 * as a list with holes in it.
 						 */}
 						<div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
-							{visibleRest.map((project, i) => (
+							{rest.map((project, i) => (
 								<Link
 									key={project.slug}
 									href={`/projects/${project.slug}`}
-									style={{
-										animationDelay: stagger(
-											i >= revealedFrom ? i - revealedFrom : 0,
-										),
-									}}
+									style={{ animationDelay: stagger(i) }}
 									className="animate-rise-in"
 								>
 									<IndexCard
@@ -234,10 +203,6 @@ export function ProjectsList({
 							))}
 						</div>
 					</>
-				)}
-
-				{remaining > 0 && (
-					<div ref={sentinel} aria-hidden="true" className="h-px" />
 				)}
 
 				{filtered.length === 0 && (

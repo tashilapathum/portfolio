@@ -55,7 +55,7 @@ export default function Home() {
 			 * uppercase headline has a very large one: it ate the whole row
 			 * and crushed the photo column to 21 pixels.
 			 */}
-			<section className="grid items-center gap-12 pb-4 lg:grid-cols-[minmax(0,1.05fr)_minmax(0,.95fr)] lg:gap-16">
+			<section className="grid grid-cols-[minmax(0,1fr)] items-center gap-12 pb-4 lg:grid-cols-[minmax(0,1.05fr)_minmax(0,.95fr)] lg:gap-16">
 				<div>
 					{/*
 					 * Scale is planned against the print beside it. At 74px
@@ -139,12 +139,14 @@ export default function Home() {
 			 */}
 			<DimensionString items={STATS} className="mt-16 sm:mt-20" />
 
-			<Cta />
-
 			<section className="pt-20">
 				<SectionHead title="Tech stack" className="mb-8" />
 				<Toolbox />
 			</section>
+
+			{/* Last, so the page ends on an invitation rather than on a
+			    parts list. */}
+			<Cta />
 		</Main>
 	);
 }

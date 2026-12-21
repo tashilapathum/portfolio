@@ -31,10 +31,11 @@
  * github-light and would sit as a bright slab on manila and a white
  * one on blueprint. The well belongs to the page, not to the theme,
  * so it is overridden. The token colours stay inline, which is the
- * point of them.
+ * point of them. `paper-2`, not the `desk-2` recess: the themes in
+ * `assets/code-themes/` are measured against it.
  */
 .mdx [data-rehype-pretty-code-fragment] > pre {
-	background-color: rgb(var(--desk-2)) !important;
+	background-color: rgb(var(--paper-2)) !important;
 }
 
 [data-rehype-pretty-code-fragment] code {
@@ -64,7 +65,7 @@
 	@apply rounded-[2px] bg-vermillion/20 p-1;
 }
 [data-rehype-pretty-code-title] {
-	@apply mt-4 px-4 py-2 font-mono text-[11px] uppercase tracking-[.14em] text-graphite-faint;
+	@apply mt-4 px-4 py-2 font-mono text-[12px] uppercase tracking-[.14em] text-graphite-faint;
 }
 [data-rehype-pretty-code-title] + pre {
 	@apply mt-0;

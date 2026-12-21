@@ -2,6 +2,7 @@ import Image from "next/image";
 import Link from "next/link";
 import React from "react";
 import { InkIn } from "./ink-in";
+import { TabScroller } from "./tab-scroller";
 
 /* ------------------------------------------------------------------ *
  * The material primitives.
@@ -184,7 +185,7 @@ export function Tab({
 	onClick?: () => void;
 	className?: string;
 }) {
-	const cls = `cardboard rounded-t-[4px] rounded-b-none px-4 pb-2.5 pt-2 font-mono text-[11px] font-medium uppercase tracking-[.14em] transition-colors duration-200 ${
+	const cls = `cardboard flex-none rounded-t-[4px] rounded-b-none px-2.5 pb-2.5 pt-2 font-mono text-[11px] font-medium uppercase tracking-[.08em] transition-colors sm:px-4 sm:text-[12px] sm:tracking-[.14em] duration-200 ${
 		active
 			? "folder-tab-on text-kraft-ink"
 			: "folder-tab-off bg-paper-2 text-graphite-faint hover:text-graphite [--kraft-edge:var(--graphite-faint)]"
@@ -230,7 +231,7 @@ export function TabStrip({
 }) {
 	return (
 		<div className={className}>
-			<div className="folder-tabs">{children}</div>
+			<TabScroller>{children}</TabScroller>
 			<div aria-hidden="true" className="folder-edge" />
 		</div>
 	);
@@ -390,7 +391,7 @@ export function Photo({
 					</div>
 					<div className="flex h-4 items-end overflow-hidden sm:h-[18px]">
 						{caption && (
-							<span className="truncate font-mono text-[9px] uppercase leading-none tracking-[.14em] text-graphite-faint sm:text-[10px]">
+							<span className="truncate font-mono text-[10px] uppercase leading-none tracking-[.14em] text-graphite-faint sm:text-[11px]">
 								{caption}
 							</span>
 						)}
@@ -448,7 +449,7 @@ export function IndexCard({
 					{title}
 				</h3>
 				{meta && (
-					<div className="mt-3.5 font-mono text-[10.5px] uppercase tracking-[.14em] text-graphite-faint">
+					<div className="mt-3.5 font-mono text-[11.5px] uppercase tracking-[.14em] text-graphite-faint">
 						{meta}
 					</div>
 				)}
@@ -510,16 +511,30 @@ export function Annotation({
  * One definition so the nav's folder edge, the page body and the title
  * block all line up on the same margins. Change it here or they drift.
  */
+const MAIN_WIDTH = {
+	wide: "max-w-6xl",
+	medium: "max-w-4xl",
+	narrow: "max-w-3xl",
+} as const;
+
 export function Main({
 	children,
+	width = "wide",
 	className = "",
 }: {
 	children: React.ReactNode;
+	/**
+	 * The column's measure. A prop, not a `max-w-*` passed in
+	 * `className`: Tailwind emits `max-w-6xl` after `max-w-3xl`, so an
+	 * appended width lost the cascade and every "narrow" page ran the
+	 * full 6xl, about 140 characters a line.
+	 */
+	width?: keyof typeof MAIN_WIDTH;
 	className?: string;
 }) {
 	return (
 		<main
-			className={`mx-auto w-full max-w-6xl px-5 py-12 sm:px-6 sm:py-16 lg:px-10 ${className}`}
+			className={`mx-auto w-full ${MAIN_WIDTH[width]} px-5 py-12 sm:px-6 sm:py-16 lg:px-10 ${className}`}
 		>
 			{children}
 		</main>
@@ -570,7 +585,7 @@ export function DimensionString({
 						key={item.label}
 						className="flex min-w-0 flex-1 flex-col-reverse"
 					>
-						<dt className="mt-2.5 pr-5 font-mono text-[10px] uppercase leading-tight tracking-[.16em] text-graphite-faint">
+						<dt className="mt-2.5 pr-5 font-mono text-[11.5px] uppercase leading-tight tracking-[.12em] text-graphite-faint">
 							{item.label}
 						</dt>
 						<dd className="m-0">
@@ -675,7 +690,7 @@ export function Label({
 }) {
 	return (
 		<div
-			className={`font-mono text-[10.5px] font-medium uppercase leading-tight tracking-[.2em] text-graphite-faint ${className}`}
+			className={`font-mono text-[11.5px] font-medium uppercase leading-tight tracking-[.2em] text-graphite-faint ${className}`}
 		>
 			{children}
 		</div>

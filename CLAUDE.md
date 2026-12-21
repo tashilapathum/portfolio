@@ -91,7 +91,7 @@ app/
 
 Server components are the default. The client boundary is deliberately small:
 `site-nav`, `projects-list`, `share`, `language-switcher`, `page-transition`,
-`ink-in`, `theme-toggle`, `light-source`, `analytics`, `error`, and the two
+`ink-in`, `tab-scroller`, `copy-email`, `theme-toggle`, `light-source`, `analytics`, `error`, and the two
 `[slug]/header.tsx` files. `framer-motion` is reserved for orchestrated moments
 only (filter restagger, route transitions, the nav sheet), never for the material
 itself.
@@ -142,8 +142,8 @@ modifier works: `bg-paper/60` resolves to `rgb(var(--paper) / .6)`.
 | `--kraft-ink` | `28 27 24` | `220 234 250` | Text **on** cardboard |
 | `--graphite` | `28 27 24` | `214 230 246` | Primary text |
 | `--graphite-soft` | `84 80 72` | `156 184 212` | Body and secondary text |
-| `--graphite-faint` | `106 100 90` | `116 146 180` | Labels and metadata |
-| `--vermillion` | `190 62 42` | `232 118 96` | The one accent |
+| `--graphite-faint` | `94 88 79` | `116 146 180` | Labels and metadata |
+| `--vermillion` | `166 50 32` | `232 118 96` | The one accent |
 | `--rule` | `28 27 24` | `190 220 250` | Grid and margin ruling, at low alpha |
 | `--shadow-rgb` | `72 62 48` | `0 3 10` | Every shadow |
 | `--tape` | `244 236 208` | `132 168 204` | Tape body |
@@ -286,8 +286,10 @@ Every pairing passes WCAG AA:
 |---|---|---|
 | Primary text (`--graphite`) on paper | 15.28:1 | 13.10:1 |
 | Body text (`--graphite-soft`) on paper | 7.12:1 | 8.11:1 |
-| Labels (`--graphite-faint`) on paper | 5.20:1 | 5.17:1 |
-| Vermillion on paper | 4.76:1 | 5.71:1 |
+| Labels (`--graphite-faint`) on paper | 6.24:1 | 5.17:1 |
+| Labels (`--graphite-faint`) on desk | 4.88:1 | 6.15:1 |
+| Vermillion on paper | 6.01:1 | 5.71:1 |
+| Vermillion on desk | 4.70:1 | 6.79:1 |
 | Text on cardboard | 7.77:1 | 9.41:1 |
 
 Contrast must be checked against the **rendered** background, not the flat token.
