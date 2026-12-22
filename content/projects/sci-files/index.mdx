@@ -1,0 +1,110 @@
+---
+title: SciFiles
+description: A sci-fi file manager for Android with holographic, e-paper and true e-ink modes
+category: Hobby
+date: "2026-12-22"
+url: https://play.google.com/store/apps/details?id=com.tashila.scifiles
+published: true
+agreements: true
+tech: ["Kotlin", "Jetpack Compose", "Koin", "Room", "Media3"]
+tagline: "A complete Android file manager that looks and sounds like the ones on a starship bridge, and stays calm enough to use every day."
+role: "Solo - design, app, filesystem layer and sound"
+facts:
+  - label: "Role"
+    value: "Solo - design, app, filesystem, sound"
+  - label: "Rendering"
+    value: "Canvas-drawn NeoUI, three visual modes"
+  - label: "Hard part"
+    value: "One virtual filesystem for local, root, archive and network"
+  - label: "Model"
+    value: "Every file tool free, PRO is customization only"
+specs:
+  - label: "Language"
+    value: "Kotlin 2.4 · Jetpack Compose"
+  - label: "Architecture"
+    value: "MVVM + Koin · Navigation 3 · Room + DataStore"
+  - label: "Network"
+    value: "FTP/FTPS, SFTP, SMB and WebDAV providers, plus an FTP server"
+  - label: "Platform"
+    value: "Min SDK 26 / Target SDK 37 · phones, tablets, foldables, Chromebooks"
+notes:
+  - title: "Virtual filesystem"
+    body: "A clean-room `VPath` and provider API, built for coroutines. Local, SAF, archive, root, network and vault providers each stay small: list, stat, read, write, rename. Recursion, conflicts and progress live in one `JobEngine`."
+  - title: "Three real modes"
+    body: "HOLO is a dark holographic projection, PAPER is a printed e-paper field manual, and EINK is true 1-bit black and white with no motion, picked automatically on e-paper hardware."
+  - title: "Sound as a theme"
+    body: "The SONICS engine plays a soft tech sound for every action, felt more than heard. Volume, packs and an off switch sit next to the reduce-motion and FX-level settings."
+  - title: "Private by construction"
+    body: "No account, no ads, no analytics and no crash SDK. VAULT files are encrypted on the device, network passwords are encrypted at rest, and diagnostic logs leave only if you share them."
+---
+
+SciFiles is a file manager that looks and sounds like the ones on a starship bridge. The dark mode glows like a hologram, the light mode looks like printed e-paper, and a true black-and-white e-ink mode runs smoothly on e-readers. Every action plays a soft tech sound, and you can turn it down or off.
+
+Every file tool, mode and effect stays free. PRO only adds extra customization.
+
+## What it does
+
+**COMMAND: your home dashboard**
+
+- Storage gauges for internal storage, SD cards and USB drives
+- Categories for images, videos, audio, documents, APKs, archives and downloads
+- Recent files, bookmarks, locations and tools on one screen
+
+**NAVIGATOR: browse your files**
+
+- List, grid and gallery views, sorted by name, type, size or date and remembered per folder
+- Breadcrumbs, back and forward, go to path, and hidden files
+- Search with filters for type, size and date
+- Tabs, plus side-by-side panes with drag and drop on tablets, foldables and Chromebooks
+- Copy, move, rename and delete in the background, with progress and conflict handling
+- BIN, a recycle bin: deleted files can be restored for 30 days
+
+**Archives and properties**
+
+- Open ZIP, RAR, 7z, TAR, GZ, BZ2, XZ, ISO and more like folders
+- Create ZIP, password-protected AES-256 ZIP, 7z and tar.xz
+- Details, permissions, photo EXIF and location, audio and video info, APK details
+- Checksums (MD5, SHA-1, SHA-256, SHA-512, CRC32) with a compare tool
+
+**OPTICS: gallery and viewer**
+
+- A timeline and albums for photos and videos, or view any folder as a gallery
+- Built-in image viewer and video player with scrubbing, speed and loop
+
+**SCAN: storage map**
+
+- See what fills your storage on an interactive map
+- Find large files and duplicates, and clear them safely
+
+**VAULT: private files**
+
+- An encrypted folder locked with a PIN or your fingerprint
+- Files are encrypted on your device and open inside the app
+
+**UPLINK and BEACON: network storage**
+
+- FTP, FTPS, SFTP, SMB with network discovery, and WebDAV
+- Android/data, SD cards and other folders through the system picker
+- Optional root access through Shizuku or su
+- A built-in FTP server to reach your phone's files from a computer on the same Wi-Fi, with a Quick Settings tile
+
+**AUTOPILOT: scheduled moves**
+
+- Rules that move, copy or bin files on a schedule, for example clearing old downloads every week
+- A dry run before you commit, and a log of every run
+
+## Made for every screen
+
+- Phones in portrait and landscape, tablets, foldables and Chromebooks
+- Keyboard and mouse shortcuts
+- Reduce motion, haptics and sound settings, and a calm effects level
+
+## Free and PRO
+
+**Free:** every file tool, the HOLO, PAPER and E-INK modes, all visual effects and animations, the Holo Blue and Material You accents, four fonts and three sound packs.
+
+**PRO** is a lifetime unlock that adds ten more accents, the RGB cycle and a custom accent picker; AMOLED black; theme presets you can save and share; four more fonts and your own fonts; five more sound packs and per-action sounds; and home screen shortcuts to pages and tools.
+
+## About permissions
+
+SciFiles asks for All files access because it is a file manager: it needs it to browse, copy, move and delete files anywhere in your storage. It can install APKs you open, and it uses the network only for the storages you add and the BEACON server you start.
