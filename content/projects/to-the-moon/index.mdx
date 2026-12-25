@@ -1,0 +1,75 @@
+---
+title: To the Moon
+description: Every kilometre you have ever walked, run or cycled, added up for life and measured against the distance to the Moon
+category: Hobby
+date: "2026-12-25"
+url: https://play.google.com/store/apps/details?id=com.tashila.moonrun
+published: true
+agreements: true
+tech: ["Kotlin", "Jetpack Compose", "Health Connect", "Room", "Supabase", "RevenueCat"]
+image: "/projects/to-the-moon-cover.png"
+imageAlt: "To the Moon cover art: the Moon beside the line Every kilometre you've ever walked, counted to the Moon"
+heroFit: "banner"
+heroPosition: "50% 58%"
+portrait: "/projects/to-the-moon-lifetime.webp"
+tagline: "Every kilometre you have ever walked, run or cycled, added up and measured against the distance to the Moon."
+role: "Publisher - app designed and built by Eashan Sithum"
+facts:
+  - label: "Credit"
+    value: "Built by Eashan Sithum, published by me"
+  - label: "Source of truth"
+    value: "Health Connect, read only"
+  - label: "Hard part"
+    value: "Years of history counted on day one"
+  - label: "Model"
+    value: "Free, no ads, one optional purchase"
+specs:
+  - label: "Language"
+    value: "Kotlin 2.1 · Jetpack Compose"
+  - label: "On the phone"
+    value: "Room for daily distance · DataStore for settings · WorkManager for the daily sync"
+  - label: "Backend"
+    value: "Supabase: Postgres, row level security, anonymous sign-in with optional Google linking"
+  - label: "Purchases"
+    value: "RevenueCat over Google Play Billing"
+  - label: "Platform"
+    value: "Min SDK 28 / Target SDK 36 · Android 9 and later with Health Connect"
+notes:
+  - title: "Ten years in 90-day pages"
+    body: "The first run reads up to ten years of history from Health Connect, 90 days at a time, so a long history never becomes one enormous request. After that, a daily sync re-reads only the last seven days to catch trackers that report late."
+  - title: "No walk counted twice"
+    body: "Health Connect adds up each day itself and removes overlaps between apps, so two trackers logging the same walk count once. Steps are converted to distance only on days with no distance record."
+  - title: "Days stay on the phone"
+    body: "Daily distance lives in a local Room table. The server gets three totals (lifetime, this week and the last 28 days) with a name, a country and a league, which is all the boards need."
+  - title: "A goal that follows you"
+    body: "The weekly goal is the median of your last four weeks plus 10%. It climbs slowly, and it drops only after two quiet weeks, so one bad week never lowers it."
+---
+
+To the Moon keeps one number: every kilometre your trackers have ever logged. It reads your history from Health Connect, adds it up, and shows how far along the 384,400 km to the Moon you are. The number only goes up. There is no streak to break, and a quiet week costs nothing.
+
+The app is designed and built by Eashan Sithum. I publish it on Google Play.
+
+## Features
+
+- **Your history counts from day one.** It works with trackers that write to Health Connect, such as Samsung Health, Google Fit, Fitbit and Garmin, so most people don't start from zero.
+- **42 goals on the way.** They run from the Golden Gate Bridge at 5 km, through a marathon, the Grand Canyon and the Great Wall, to laps of the world and the Moon. Each one earns a badge.
+- **A weekly goal set from your own weeks**, or one you choose yourself, with a short summary every Monday.
+- **Crews.** Invite friends with a code, share one weekly target and see each other's totals.
+- **Leagues.** Walkers, joggers, runners and cyclists are ranked separately. Your league is set once a month from your last 28 days.
+- **Boards** for your country, the world, countries and crews.
+- **Share cards** in square, portrait and story sizes. You choose whether your name, time and rank appear, and routes are never on a card.
+
+## Screenshots
+
+<div className="grid grid-cols-2 gap-3 sm:grid-cols-3 sm:gap-4">
+    <img src="/projects/to-the-moon-day-one.webp" width="600" height="1067" className="m-0" loading="lazy" alt="The day one screen showing 2,184 km and 18 badges already earned" />
+    <img src="/projects/to-the-moon-landmarks.webp" width="600" height="1067" className="m-0" loading="lazy" alt="The Golden Gate Bridge badge with its picture and three facts" />
+    <img src="/projects/to-the-moon-crew.webp" width="600" height="1067" className="m-0" loading="lazy" alt="A crew of three working towards one weekly target" />
+    <img src="/projects/to-the-moon-leagues.webp" width="600" height="1067" className="m-0" loading="lazy" alt="The Joggers league leaderboard for Sri Lanka" />
+    <img src="/projects/to-the-moon-no-streaks.webp" width="600" height="1067" className="m-0" loading="lazy" alt="The Monday summary with the last four weeks as bars" />
+    <img src="/projects/to-the-moon-share.webp" width="600" height="1067" className="m-0" loading="lazy" alt="A share card for crossing the English Channel, with switches for what it shows" />
+</div>
+
+## Free, and the rocket
+
+The app is free and has no ads. A free crew is a capsule with 3 seats for the people you invite. The one thing for sale is the rocket, a one-time purchase that raises that to 10 seats. There is no subscription, and nothing else is locked.
