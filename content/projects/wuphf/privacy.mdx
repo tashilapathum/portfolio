@@ -8,7 +8,7 @@ App: WUPHF: Find a day to meet (`com.tashila.wuphf`)
 
 Developers: Tashila Pathum and Eashan Sithum
 
-Last updated: 13 December 2026 · Effective: 13 December 2026
+Last updated: 25 December 2026 · Effective: 25 December 2026
 
 ## Our approach
 
@@ -26,7 +26,7 @@ WUPHF ("When You Plan to Have Friends") helps a group of friends find the days t
 | Display name | Shown to the members of the groups you join. It starts as your Google account name and you can change it at any time in Settings. |
 | Your availability: for each day, whether you are free, maybe or busy | To work out the best day for each of your groups. |
 | Groups you create or join: group name, invite code, member list and owner | To run the groups. |
-| Notes you write in a group | To show them to the members of that group. |
+| Notes you write in a group, shown with your display name | To show them to the members of that group. |
 | Feedback and reports you send in the app: the topic you pick, your message, the group it is about (if any), and your account email | To read your feedback, reply to you, and investigate reports, including child safety reports. Reports are never shown to the person or group you report. |
 
 ### Information collected automatically
@@ -35,6 +35,8 @@ WUPHF ("When You Plan to Have Friends") helps a group of friends find the days t
 |---|---|
 | Crash reports and diagnostics: device model, Android version, app version, a crash log and an installation ID | To find and fix crashes, through Firebase Crashlytics. |
 | A notification token: an ID that Firebase Cloud Messaging gives this copy of the app on your phone | To send notifications about your groups to your phone. It identifies the app install, not you, and changes if you reinstall the app. |
+| Nudge records: who last nudged a member of a group, and when | To limit how often the same person can be nudged. |
+| Purchase information: your WUPHF account ID, whether you have Pro, your Google Play purchase records for WUPHF, and technical details such as your app version, Android version, country and IP address | To show the Pro plans, confirm a purchase and keep Pro on your account, through RevenueCat. RevenueCat is contacted when the app starts, even if you never buy Pro. |
 | App usage data: screens opened and actions taken, an app instance ID, the Android advertising ID, and a general region (such as country) that Google estimates from your IP address | To understand how the app is used, through Google Analytics for Firebase. We do not use this for advertising. |
 
 ### Information we do not collect
@@ -58,24 +60,29 @@ WUPHF's use of information received from Google APIs adheres to the [Google API 
 
 ## Purchases
 
-WUPHF is free and has no in-app purchases at the moment. If a paid Pro version is added, payment will be handled by Google Play, we will receive only a confirmation of the purchase and never your card details, and this policy will be updated before it launches.
+WUPHF is free to use. WUPHF Pro is an optional monthly or yearly subscription.
+
+- **Google Play** handles the payment. We never receive your card or bank details.
+- **RevenueCat**, our purchase service, checks the purchase with Google Play and tells the app whether you have Pro. It uses your WUPHF account ID, so Pro follows your account to another phone. We do not send it your name, email address, groups or availability.
+- **We** can see purchase records, such as the plan, its dates, the price and whether it is active, in Google Play and RevenueCat.
 
 ## Permissions
 
 - **Camera:** used only when you scan a friend's invite QR code. The camera image is read on your phone and is not saved or sent anywhere. You can type the invite code instead.
-- **Notifications:** to tell you about activity in your groups. You can turn notifications off in your Android settings at any time.
-- **Internet and network access:** to sign you in, keep your groups up to date, deliver notifications, run Calendar sync if you turned it on, and send crash and usage data.
+- **Notifications:** to show you nudges from members of your groups, if you turn them on. You can turn them off in Settings or in your Android settings at any time.
+- **Internet and network access:** to sign you in, keep your groups up to date, deliver notifications, run Calendar sync if you turned it on, handle Pro purchases, and send crash and usage data.
 - **Advertising ID:** read by Google Analytics for Firebase for usage measurement, not for ads. You can reset or delete it in your Android settings.
 
 ## Who can see your data
 
 - **Members of your groups** see your display name, the free, maybe or busy status of your days in that group, and the notes you write in it. They do not see your email address or your Google Calendar.
 - **Anyone with a group's invite code** can join that group. The group owner can replace the code and remove members.
+- **Anyone with a group's invite link or code** can also see a short preview without signing in: the group's name and icon, how many members it has, and how many people are free or maybe on its top three days. The preview shows no member names.
 - We do not sell your data and do not share it with advertisers or data brokers.
 
 ## Third-party services
 
-WUPHF runs on services provided by Google LLC, which processes the data on our behalf:
+WUPHF runs on these services, which process data so the app can work. All of them are provided by Google LLC, except RevenueCat and Cloudflare:
 
 | Service | What it handles |
 |---|---|
@@ -85,20 +92,25 @@ WUPHF runs on services provided by Google LLC, which processes the data on our b
 | Firebase Crashlytics | Crash reports and diagnostics. |
 | Google Analytics for Firebase | App usage data. |
 | Google Calendar API (optional) | Your busy times, if you turn on Calendar sync. |
+| Google Play Billing | Payment for WUPHF Pro. |
+| RevenueCat | Confirming and restoring Pro purchases, using your account ID and purchase records. |
+| Cloudflare | The WUPHF website that invite links open, and the service that sends nudges. When someone sends a nudge, that service checks their sign-in and group, then passes the notification to Firebase Cloud Messaging. |
 
-See the [Google Privacy Policy](https://policies.google.com/privacy) and [Privacy and Security in Firebase](https://firebase.google.com/support/privacy). Apart from these services, your data is not shared with anyone.
+See the [Google Privacy Policy](https://policies.google.com/privacy), [Privacy and Security in Firebase](https://firebase.google.com/support/privacy), the [RevenueCat Privacy Policy](https://www.revenuecat.com/privacy) and the [Cloudflare Privacy Policy](https://www.cloudflare.com/privacypolicy/). Apart from these services, your data is not shared with anyone.
 
 ## Security
 
-Data travels over encrypted connections (HTTPS) and is encrypted where it is stored on Google's servers. Database rules allow only the members of a group to read it, and only you to change your own data. Reports sent in the app can be added from a phone but not read from one; only the WUPHF team can read them. No online service can promise perfect security, but we keep the data we hold to a minimum.
+Data travels over encrypted connections (HTTPS) and is encrypted where it is stored on Google's servers. Database rules allow only the members of a group to read it, apart from the invite preview described above, and only you to change your own days and name. Reports sent in the app can be added from a phone but not read from one; only the WUPHF team can read them. No online service can promise perfect security, but we keep the data we hold to a minimum.
 
 ## How long we keep data
 
-We keep your account and app data until you delete your account. When you leave a group, your days are removed from it. Your notification token is replaced when the app gets a new one and is deleted with your account. Feedback and reports are kept while we handle them. Where the law requires it, for example when we report child sexual abuse material to the authorities, we keep the information needed for that report for as long as the law requires. Crash reports are kept by Firebase Crashlytics for about 90 days, and analytics data for a limited period set by Google, and are then deleted automatically.
+We keep your account and app data until you delete your account. When you leave a group, your days are removed from it. Notes stay in the group until you or the group owner deletes them. Your notification token is replaced when the app gets a new one and is deleted with your account. Feedback and reports are kept while we handle them. Where the law requires it, for example when we report child sexual abuse material to the authorities, we keep the information needed for that report for as long as the law requires. Google Play and RevenueCat keep purchase records under their own policies, including after you delete your WUPHF account. Crash reports are kept by Firebase Crashlytics for about 90 days, and analytics data for a limited period set by Google, and are then deleted automatically.
 
 ## Your rights and deleting your data
 
-- **Delete your account in the app:** Settings → Delete account. This deletes your profile, your calendars, your notification token, your notes, your membership and shared days in every group, and your sign-in account. Groups you own pass to another member, or are deleted if you are the only member.
+- **Delete your account in the app:** Settings → Delete account. This deletes your profile, your calendars, your notification token, your membership and shared days in every group, and your sign-in account. Groups you own pass to another member, or are deleted if you are the only member.
+- **Before you delete your account, delete your notes and cancel Pro.** Deleting your account in the app does not remove notes you wrote in groups, and it does not cancel a Pro subscription. Cancel Pro in [Google Play subscriptions](https://play.google.com/store/account/subscriptions). If you have already deleted your account, email us and we will remove your notes.
+- **Remove your RevenueCat record:** email us before you delete your account, so we can still match the record to you.
 - **Delete your account without the app:** email [wuphfapp.support@gmail.com](mailto:wuphfapp.support@gmail.com) from your Google account email address with the subject "Delete my WUPHF account". We will delete your account and data within 30 days.
 - **Change or correct your data:** edit your display name, your days and your notes in the app at any time, or leave any group.
 - **Stop Calendar sync:** turn it off in Settings and remove access in your Google account.
